@@ -521,7 +521,7 @@ function draw() {
     }
   });
 
- // Enoc ❤️
+ // Valeria 💗: ella es quien se mueve para acercarse a Enoc.
 const caminando =
   keys.ArrowLeft || keys.ArrowRight ||
   keys.ArrowUp || keys.ArrowDown ||
@@ -530,24 +530,25 @@ const caminando =
 dibujarPersonaje(
   player.x,
   player.y,
-  "#3568a0",
-  "#3b253e",
-  caminando
+  "#e85b9b",
+  "#8d16b4",
+  caminando,
+  "valeria"
 );
 
-// Valeria 💗
+// Enoc ❤️ permanece quieto en el lugar donde antes estaba Valeria.
 dibujarPersonaje(
   575,
   250,
-  "#e85b9b",
-  "#63344d",
+  "#3568a0",
+  "#211923",
   false,
-"valeria"
+  "enoc"
 );
- 
-  ctx.font="12px monospace";
-  ctx.fillStyle="white";
-  ctx.fillText("VALERIA",570,242);
+
+ctx.font="12px monospace";
+ctx.fillStyle="white";
+ctx.fillText("ENOC",575,242);
 
   ctx.fillStyle="white";
   ctx.font="15px monospace";
@@ -568,7 +569,7 @@ function iniciarJuego() {
   document.getElementById("contador").textContent = "0";
   document.getElementById("message").innerHTML = `
     <h2>¡Nuestra aventura comienza! ❤️</h2>
-    <p>Mueve a Enoc y recoge los tres corazones.</p>
+    <p>Mueve a Valeria para acercarse a Enoc y recoger los tres corazones.</p>
   `;
 
   document.getElementById("scene").style.display = "block";
@@ -661,7 +662,7 @@ function update() {
 
     document.getElementById("controls").style.display = "none";
     document.getElementById("message").innerHTML = `
-      <h2>¡Lo lograste, Enoc! ❤️</h2>
+      <h2>¡Lo lograste, Valeria! ❤️</h2>
       <p>Has reunido los tres corazones.</p>
       <p>Ahora puedes revivir los momentos más bonitos de nuestra historia. 💗</p>
     `;
