@@ -474,85 +474,150 @@ function dibujarPersonaje(x, y, camisa, cabello, animado = false, tipo = "enoc")
 }
 
 function draw() {
-  // Cielo
-  rect(0,0,640,360,"#f8a6c5");
-  rect(0,0,640,170,"#e98db9");
+  // Cielo de atardecer: bandas de color para conservar el acabado pixel-art.
+  rect(0, 0, 640, 360, "#f6a6bd");
+  rect(0, 0, 640, 72, "#e98eae");
+  rect(0, 72, 640, 55, "#f3a2ad");
+  rect(0, 127, 640, 52, "#f7bd9e");
+  rect(0, 179, 640, 28, "#f8d1a2");
 
-  // Sol
-  rect(480,45,65,65,"#ffe59a");
-  rect(490,35,45,85,"#ffe59a");
+  // Resplandor dorado del sol.
+  rect(468, 42, 78, 78, "#f9c77d");
+  rect(480, 30, 54, 102, "#f9c77d");
+  rect(489, 50, 36, 58, "#ffe2a1");
+  rect(452, 118, 110, 5, "#f6d3a0");
 
-  // Nubes
-  rect(70,65,75,15,"#ffe6f0");
-  rect(90,50,35,15,"#ffe6f0");
-  rect(290,90,80,15,"#ffe6f0");
+  // Nubes cálidas, construidas con bloques.
+  rect(55, 67, 94, 13, "#ffe2d7");
+  rect(75, 53, 52, 14, "#ffe2d7");
+  rect(95, 45, 25, 8, "#ffe2d7");
+  rect(260, 91, 102, 12, "#ffd9d0");
+  rect(281, 78, 57, 13, "#ffd9d0");
+  rect(388, 62, 64, 10, "#fbd0c8");
+  rect(402, 51, 36, 11, "#fbd0c8");
 
-  // Montañas
-  rect(0,155,640,35,"#b77ab0");
-  rect(30,130,100,45,"#b77ab0");
-  rect(450,125,120,50,"#b77ab0");
+  // Montañas lejanas y colinas para dar profundidad.
+  rect(0, 157, 640, 34, "#bd7894");
+  rect(24, 137, 105, 38, "#bd7894");
+  rect(46, 125, 58, 18, "#bd7894");
+  rect(432, 139, 150, 40, "#b77791");
+  rect(466, 124, 78, 18, "#b77791");
+  rect(0, 176, 640, 25, "#d58a91");
+  rect(0, 190, 640, 170, "#57966d");
+  rect(0, 205, 640, 90, "#6eaa78");
+  rect(0, 286, 640, 74, "#477f62");
 
-  // Suelo
-  rect(0,190,640,170,"#5baf83");
-  rect(0,245,640,65,"#d9b48b");
-  rect(0,245,640,8,"#f2d0a5");
-  rect(0,302,640,8,"#f2d0a5");
+  // Casitas pequeñas en el horizonte.
+  rect(156, 158, 34, 26, "#f6d6b0");
+  rect(150, 151, 46, 10, "#9c596d");
+  rect(163, 168, 8, 16, "#9b6a61");
+  rect(178, 166, 7, 7, "#ffe7b0");
+  rect(350, 162, 39, 23, "#f4c9a6");
+  rect(344, 154, 51, 10, "#a85f70");
+  rect(359, 170, 8, 15, "#95635c");
+  rect(376, 168, 7, 7, "#ffe7b0");
 
-  // Flores
-  for(let i=0;i<12;i++){
-    let x=20+i*53;
-    rect(x,220,5,10,"#237b54");
-    rect(x-4,216,13,6,"#fff1ef");
-    rect(x,214,5,5,"#ffda65");
+  // Árboles laterales en varios planos.
+  rect(46, 165, 12, 61, "#79513f");
+  rect(27, 145, 50, 31, "#477f5c");
+  rect(36, 130, 34, 24, "#579568");
+  rect(17, 157, 20, 17, "#579568");
+  rect(88, 190, 17, 83, "#754a3b");
+  rect(61, 163, 69, 42, "#356f52");
+  rect(73, 143, 46, 33, "#47865c");
+  rect(53, 177, 28, 22, "#559767");
+  rect(103, 169, 35, 27, "#5d9b68");
+  rect(574, 163, 12, 66, "#79513f");
+  rect(552, 141, 57, 34, "#477f5c");
+  rect(565, 126, 35, 23, "#579568");
+  rect(527, 190, 18, 87, "#754a3b");
+  rect(501, 164, 70, 43, "#356f52");
+  rect(514, 143, 47, 34, "#47865c");
+  rect(489, 178, 29, 22, "#559767");
+  rect(557, 171, 34, 27, "#5d9b68");
+
+  // Camino recto y horizontal: va directamente desde Valeria hasta Enoc.
+  // Sin perspectiva ni tramos que suban hacia el horizonte.
+  rect(0, 247, 640, 72, "#c58e70");
+  rect(0, 251, 640, 5, "#f8d6a8");
+  rect(0, 310, 640, 5, "#e5b68c");
+  rect(0, 260, 640, 48, "#e8bb91");
+  // Baldosas discretas que siguen la misma línea horizontal.
+  for (let x = 18; x < 640; x += 58) {
+    rect(x, 270, 28, 3, "#f1c99c");
+    rect(x + 31, 292, 15, 3, "#d7a27d");
   }
 
-  // Árboles
-  for(let x of [35,590]){
-    rect(x,170,15,75,"#795139");
-    rect(x-18,145,50,35,"#368b60");
-    rect(x-8,125,30,30,"#368b60");
+  // Flores y pequeños arbustos a ambos lados del camino.
+  for (let i = 0; i < 15; i++) {
+    const x = 12 + i * 42;
+    const y = 218 + (i % 3) * 13;
+    if (x < 145 || x > 485) {
+      rect(x, y + 7, 4, 12, "#34734f");
+      rect(x - 4, y + 2, 12, 6, i % 2 ? "#ffd9e2" : "#fff0d7");
+      rect(x, y, 5, 5, "#f6c56e");
+      rect(x - 7, y + 12, 8, 4, "#6fb078");
+    }
+  }
+  for (let i = 0; i < 9; i++) {
+    const x = 20 + i * 73;
+    const y = 316 + (i % 2) * 12;
+    rect(x, y, 5, 12, "#2f6949");
+    rect(x - 5, y - 4, 14, 7, "#f7c6d0");
+    rect(x, y - 6, 5, 5, "#ffe08a");
   }
 
-  // Corazones
-  hearts.forEach(h=>{
-    if(!h.found){
-      ctx.font="28px Arial";
-      ctx.fillText("❤️",h.x,h.y);
+  // Pequeños destellos pixelados que titilan suavemente.
+  const brillo = Math.floor(Date.now() / 280) % 2;
+  const destellos = [[208, 112], [385, 132], [454, 91], [132, 190], [492, 213], [315, 186], [42, 105]];
+  destellos.forEach(([x, y], i) => {
+    if ((i + brillo) % 2 === 0) {
+      rect(x, y, 4, 4, "#fff2bd");
+      rect(x - 3, y + 1, 10, 2, "#fff2bd");
+      rect(x + 1, y - 3, 2, 10, "#fff2bd");
     }
   });
 
- // Valeria 💗: ella es quien se mueve para acercarse a Enoc.
-const caminando =
-  keys.ArrowLeft || keys.ArrowRight ||
-  keys.ArrowUp || keys.ArrowDown ||
-  keys.a || keys.d || keys.w || keys.s;
+  // Corazones coleccionables.
+  hearts.forEach(h => {
+    if (!h.found) {
+      ctx.font = "28px Arial";
+      ctx.fillText("❤️", h.x, h.y);
+    }
+  });
 
-dibujarPersonaje(
-  player.x,
-  player.y,
-  "#e85b9b",
-  "#8d16b4",
-  caminando,
-  "valeria"
-);
+  // Valeria es quien se mueve para acercarse a Enoc.
+  const caminando =
+    keys.ArrowLeft || keys.ArrowRight ||
+    keys.ArrowUp || keys.ArrowDown ||
+    keys.a || keys.d || keys.w || keys.s;
 
-// Enoc ❤️ permanece quieto en el lugar donde antes estaba Valeria.
-dibujarPersonaje(
-  575,
-  250,
-  "#3568a0",
-  "#211923",
-  false,
-  "enoc"
-);
+  dibujarPersonaje(
+    player.x,
+    player.y,
+    "#e85b9b",
+    "#8d16b4",
+    caminando,
+    "valeria"
+  );
 
-ctx.font="12px monospace";
-ctx.fillStyle="white";
-ctx.fillText("ENOC",575,242);
+  // Enoc permanece al final del caminito.
+  dibujarPersonaje(
+    575,
+    250,
+    "#3568a0",
+    "#211923",
+    false,
+    "enoc"
+  );
 
-  ctx.fillStyle="white";
-  ctx.font="15px monospace";
-  ctx.fillText("❤️ "+collected+"/3",15,25);
+  ctx.font = "12px monospace";
+  ctx.fillStyle = "#fff7e8";
+  ctx.fillText("ENOC", 575, 242);
+
+  ctx.fillStyle = "#fff7e8";
+  ctx.font = "15px monospace";
+  ctx.fillText("❤️ " + collected + "/3", 15, 25);
 }
 
 
