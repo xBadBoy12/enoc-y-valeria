@@ -618,12 +618,12 @@ function dibujarEfectos() {
 
   ctx.globalAlpha = 1;
 
-  if (tiempoMensaje > 0) {
+  // El mensaje permanece visible hasta recoger el siguiente corazón.
+  if (mensajeCorazon) {
     ctx.fillStyle = "#ffadd2";
     ctx.font = "bold 17px monospace";
     ctx.textAlign = "center";
     ctx.fillText(mensajeCorazon, canvas.width / 2, 35);
-    tiempoMensaje--;
   }
 }
 
@@ -772,46 +772,65 @@ function crearCorazonesRomanticos() {
     escena.appendChild(corazon);
   }
 }
-// Música romántica 🎹❤️
+// Música romántica original: piano suave y arpegios cálidos 🎹❤️
 let audio;
 let musicaActiva = false;
 let temporizador;
 let notaActual = 0;
 
+// Progresión original en Do mayor: C - G - Am - F - C - G - F - G
 const melodia = [
   [261.63, 329.63, 392.00],
-  [293.66, 349.23, 440.00],
-  [329.63, 392.00, 493.88],
-  [261.63, 329.63, 392.00],
+  [246.94, 293.66, 392.00],
   [220.00, 261.63, 329.63],
-  [246.94, 293.66, 369.99],
+  [174.61, 220.00, 261.63],
   [261.63, 329.63, 392.00],
+  [196.00, 246.94, 293.66],
+  [174.61, 220.00, 261.63],
   [196.00, 246.94, 293.66]
 ];
 
 function tocarNota() {
-  if (!musicaActiva) return;
+  if (!musicaActiva || !audio) return;
 
   const acorde = melodia[notaActual];
+  const inicioAcorde = audio.currentTime + 0.04;
 
+  // Acorde de fondo muy suave, como un piano cálido.
   acorde.forEach((frecuencia, indice) => {
     const oscilador = audio.createOscillator();
     const volumen = audio.createGain();
-
+    const filtro = audio.createBiquadFilter();
     oscilador.type = "sine";
     oscilador.frequency.value = frecuencia;
+    filtro.type = "lowpass";
+    filtro.frequency.value = 1500;
+    volumen.gain.setValueAtTime(0.0001, inicioAcorde);
+    volumen.gain.exponentialRampToValueAtTime(0.012, inicioAcorde + 0.22);
+    volumen.gain.exponentialRampToValueAtTime(0.0001, inicioAcorde + 2.45);
+    oscilador.connect(filtro);
+    filtro.connect(volumen);
+    volumen.connect(audio.destination);
+    oscilador.start(inicioAcorde);
+    oscilador.stop(inicioAcorde + 2.5);
+  });
 
-    const inicio = audio.currentTime + indice * 0.08;
-
-    volumen.gain.setValueAtTime(0.0001, inicio);
-    volumen.gain.exponentialRampToValueAtTime(0.045, inicio + 0.12);
-    volumen.gain.exponentialRampToValueAtTime(0.0001, inicio + 1.1);
-
+  // Pequeño arpegio ascendente y descendente para darle un tono más romántico.
+  const patron = [0, 1, 2, 1, 2, 1];
+  patron.forEach((indiceNota, paso) => {
+    const oscilador = audio.createOscillator();
+    const volumen = audio.createGain();
+    const frecuencia = acorde[indiceNota] * 2;
+    const cuando = inicioAcorde + paso * 0.38;
+    oscilador.type = "sine";
+    oscilador.frequency.setValueAtTime(frecuencia, cuando);
+    volumen.gain.setValueAtTime(0.0001, cuando);
+    volumen.gain.exponentialRampToValueAtTime(0.025, cuando + 0.035);
+    volumen.gain.exponentialRampToValueAtTime(0.0001, cuando + 0.48);
     oscilador.connect(volumen);
     volumen.connect(audio.destination);
-
-    oscilador.start(inicio);
-    oscilador.stop(inicio + 1.2);
+    oscilador.start(cuando);
+    oscilador.stop(cuando + 0.5);
   });
 
   notaActual = (notaActual + 1) % melodia.length;
@@ -821,16 +840,12 @@ document.getElementById("musica").addEventListener("click", async () => {
   if (!audio) {
     audio = new (window.AudioContext || window.webkitAudioContext)();
   }
-
-  if (audio.state === "suspended") {
-    await audio.resume();
-  }
+  if (audio.state === "suspended") await audio.resume();
 
   musicaActiva = !musicaActiva;
-
   if (musicaActiva) {
     tocarNota();
-    temporizador = setInterval(tocarNota, 1200);
+    temporizador = setInterval(tocarNota, 2800);
     document.getElementById("musica").textContent = "🔇 Apagar música";
   } else {
     clearInterval(temporizador);
@@ -1569,7 +1584,7 @@ function abrirCarta() {
       <p id="textoCarta" style="white-space:pre-line;"></p>
       <button id="botonSorpresa"
         onclick="sorpresaFinal()"
-        style="display:none;">
+        style="display:none; margin:20px auto 0; width:fit-content;">
         Abrir mi última sorpresa 🎁
       </button>
     </div>
